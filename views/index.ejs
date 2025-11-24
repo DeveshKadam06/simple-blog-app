@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Blog</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>Simple Blog</h1>
+
+    <h2>Create New Post</h2>
+    <form action="/add" method="POST">
+        <input type="text" name="title" placeholder="Post Title" required><br><br>
+        <textarea name="content" placeholder="Write your post here..." rows="5" required></textarea><br><br>
+        <button type="submit">Add Post</button>
+    </form>
+
+    <h2>All Posts</h2>
+    <% if(posts.length === 0) { %>
+        <p>No posts yet.</p>
+    <% } else { %>
+        <% posts.forEach(function(post){ %>
+            <div class="post">
+                <h3><%= post.title %></h3>
+                <p><%= post.content %></p>
+                <a href="/edit/<%= post.id %>">Edit</a>
+                <form action="/delete/<%= post.id %>" method="POST" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Are you sure?');">Delete</button>
+                </form>
+            </div>
+        <% }) %>
+    <% } %>
+</div>
+</body>
+</html>
